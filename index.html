@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maisa Social Media</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#fff7fb;
+      color:#333;
+      line-height:1.6;
+    }
+
+    header{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+      color:#e48fb1;
+    }
+
+    nav{
+      display:flex;
+      gap:25px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#444;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#e48fb1;
+    }
+
+    .btn{
+      background:#f8b6cc;
+      color:white;
+      padding:12px 22px;
+      border-radius:30px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+      border:none;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#e48fb1;
+      transform:translateY(-2px);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:140px 8% 80px;
+      background:linear-gradient(135deg, #ffe6f0 0%, #fff7fb 50%, #f8e8f5 100%);
+      text-align:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      max-width:800px;
+    }
+
+    .hero-text h1{
+      font-size:52px;
+      color:#d86b93;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      margin-bottom:30px;
+      color:#666;
+      line-height:1.7;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .title h2{
+      font-size:40px;
+      color:#d86b93;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      transition:0.4s;
+      position:relative;
+      text-align:center;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card h3{
+      color:#d86b93;
+      margin-bottom:10px;
+      font-size:20px;
+    }
+
+    .price{
+      font-size:28px;
+      font-weight:700;
+      margin:15px 0;
+      color:#f48fb1;
+    }
+
+    .tag{
+      position:absolute;
+      top:15px;
+      right:15px;
+      background:#f8b6cc;
+      color:white;
+      padding:6px 12px;
+      border-radius:20px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .about{
+      display:flex;
+      align-items:center;
+      gap:40px;
+      flex-wrap:wrap;
+      background:linear-gradient(135deg, #fff7fb 0%, #ffe6f0 100%);
+      padding:60px;
+      border-radius:30px;
+      margin:40px 0;
+    }
+
+    .about-content{
+      flex:1;
+      min-width:300px;
+    }
+
+    .about-content h2{
+      color:#d86b93;
+      margin-bottom:20px;
+      font-size:40px;
+    }
+
+    .about-content p{
+      line-height:1.8;
+      color:#666;
+      font-size:16px;
+      margin-bottom:20px;
+    }
+
+    .social-links{
+      display:flex;
+      gap:15px;
+      justify-content:center;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+    }
+
+    .social-links a{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#f8b6cc;
+      color:white;
+      padding:12px 20px;
+      border-radius:25px;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+      font-size:14px;
+    }
+
+    .social-links a:hover{
+      background:#e48fb1;
+      transform:translateY(-2px);
+    }
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact-info{
+      margin-bottom:30px;
+      line-height:2;
+      font-size:18px;
+    }
+
+    .contact-info a{
+      color:#d86b93;
+      text-decoration:none;
+      font-weight:500;
+    }
+
+    .contact-info a:hover{
+      text-decoration:underline;
+    }
+
+    form{
+      max-width:600px;
+      margin:auto;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    input, textarea{
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      background:#fff;
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+      outline:none;
+      font-family:'Poppins',sans-serif;
+      font-size:16px;
+    }
+
+    input:focus, textarea:focus{
+      box-shadow:0 4px 20px rgba(228,143,177,0.2);
+    }
+
+    textarea{
+      height:140px;
+      resize:none;
+    }
+
+    footer{
+      background:#ffd9e8;
+      text-align:center;
+      padding:25px;
+      margin-top:50px;
+      color:#555;
+    }
+
+    @media(max-width:900px){
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:120px 8% 60px;
+      }
+
+      .hero-text h1{
+        font-size:38px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .about{
+        flex-direction:column;
+        text-align:center;
+        padding:40px 30px;
+      }
+
+      section{
+        padding:70px 8%;
+      }
+
+      .social-links{
+        flex-direction:column;
+        align-items:center;
+      }
+    }
+
+    @media(max-width:480px){
+      .hero-text h1{
+        font-size:32px;
+      }
+      
+      .hero-buttons{
+        flex-direction:column;
+        align-items:center;
+      }
+      
+      .btn{
+        width:100%;
+        max-width:250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Maisa Social Media</div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <a class="btn" href="https://wa.me/556281338658?text=Olá%20Maisa!%20Gostaria%20de%20saber%20mais%20sobre%20seus%20serviços." target="_blank">
+    Solicitar Orçamento
+  </a>
+</header>
+
+<section id="inicio" class="hero">
+  <div class="hero-text">
+    <h1>Transforme sua presença no Instagram com uma identidade visual profissional.</h1>
+    <p>
+      Criação de identidade visual, design estratégico e soluções para destacar sua marca nas redes sociais.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn" href="https://wa.me/556281338658?text=Olá%20Maisa!%20Gostaria%20de%20saber%20mais%20sobre%20seus%20serviços." target="_blank">
+        Chamar no WhatsApp
+      </a>
+      <a class="btn" href="#servicos">
+        Ver Serviços
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="title">
+    <h2>Meus Serviços</h2>
+  </div>
+
+  <div class="services">
+    <div class="card">
+      <h3>Identidade Visual + Logomarca + Moodboard</h3>
+      <div class="price">R$200</div>
+      <p>
+        Criação completa da identidade visual da sua marca com logo profissional e moodboard estratégico.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Análise de Perfil Instagram</h3>
+      <div class="price">R$170</div>
+      <p>
+        Análise estratégica do seu perfil com dicas para melhorar posicionamento, engajamento e vendas.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Design para Instagram</h3>
+      <div class="price">R$180</div>
+      <p>
+        Posts modernos e profissionais para fortalecer sua presença digital.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Link da Bio Profissional</h3>
+      <div class="price">R$250</div>
+      <p>
+        Página personalizada para reunir todas as informações importantes do seu negócio.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Mais vendido</span>
+      <h3>Combo Completo</h3>
+      <div class="price">R$700</div>
+      <p>
+        Inclui todos os serviços com valor promocional.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="about">
+    <div class="about-content">
+      <h2>Sobre Mim</h2>
+      <p>
+        Olá, eu sou Maisa!  
+        Sou Social Media e ajudo marcas e empreendedores a criarem uma presença forte e profissional no Instagram através de design estratégico e identidade visual.
+      </p>
+      <p>
+        Meu objetivo é transformar perfis comuns em marcas memoráveis que geram resultados reais. Já ajudei +200 clientes a se destacarem nas redes sociais.
+      </p>
+      
+      <div class="social-links">
+        <a href="https://instagram.com/maisastudiomedia" target="_blank">
+          📱 Instagram @maisastudiomedia
+        </a>
+        <a href="https://wa.me/556281338658" target="_blank">
+          💬 WhatsApp
+        </a>
+      </div>
+      
+      <a class="btn" href="#contato">Trabalhar Comigo</a>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="title">
+    <h2>Contato</h2>
+  </div>
+
+  <div class="contact">
+    <div class="contact-info">
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/556281338658" target="_blank">+55 62 8133-8658</a></p>
+      <p><strong>Email:</strong> <a href="mailto:mariamaisa715@gmail.com">mariamaisa715@gmail.com</a></p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/maisastudiomedia" target="_blank">@maisastudiomedia</a></p>
+    </div>
+
+    <a class="btn" href="https://wa.me/556281338658?text=Olá%20Maisa!%20Gostaria%20de%20saber%20mais%20sobre%20seus%20serviços." target="_blank">
+      Falar no WhatsApp
+    </a>
+
+    <br><br><br>
+
+    <form id="contactForm">
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu email" required>
+      <textarea placeholder="Sua mensagem" required></textarea>
+      <button class="btn" type="submit">
+        Enviar Mensagem
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 Maisa Social Media — Todos os direitos reservados. | <a href="https://instagram.com/maisastudiomedia" target="_blank">@maisastudiomedia</a>
+</footer>
+
+<script>
+  // Smooth scroll para links de navegação
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Formulário de contato
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const button = this.querySelector('button');
+    const originalText = button.textContent;
+    
+    button.textContent = 'Enviando...';
+    button.disabled = true;
+    
+    setTimeout(() => {
+      button.textContent = 'Mensagem Enviada!';
+      button.style.background = '#4CAF50';
+      
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.style.background = '';
+        button.disabled = false;
+        this.reset();
+      }, 2000);
+    }, 1500);
+  });
+
+  // Animação de scroll para cards
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.card').forEach(item => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(20px)';
+    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(item);
+  });
+</script>
+
+</body>
+</html>
